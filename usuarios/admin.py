@@ -8,3 +8,4 @@ class CustomUserAdmin(UserAdmin):
         ('Extra', {'fields': ('cpf', 'role')})
     )
     list_display = ('username', 'cpf', 'email', 'role', 'is_active')
+    search_fields =('username','cpf','email ')

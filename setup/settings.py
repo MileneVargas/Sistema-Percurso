@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'rotas',
     'usuarios',
     'algoritmos',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
@@ -131,3 +132,14 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 AUTH_USER_MODEL = 'usuarios.customUser'
 EMAIL_BACKEMD = 'django.core.mail.backends.console.EmailBackend'
+
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+}
